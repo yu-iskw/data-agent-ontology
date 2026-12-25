@@ -33,10 +33,45 @@ minimumReleaseAgeExclude:
   # versions are younger than 7 days when adopted.
   - '@mastra/core@1.71.0'
   - '@mastra/schema-compat@1.3.11'
+  # Patched tar 8.x (node-tar OSV) and dependency bumps inside the 7-day quarantine window
+  - tar@8.2.1
+  - undici@7.30.5
+  - ws@8.23.4
+  - re2js@2.13.0
+  - cross-spawn@8.0.0
+  - body-parser@2.4.0
+  - source-map-js@1.3.0
+  - zod@4.6.7
+  - smol-toml@1.9.1
+  - '@modelcontextprotocol/sdk@1.32.3'
+  - vite@8.4.6
+  - rolldown@1.6.0
+  - '@oxc-project/types@0.164.0'
+  - '@rolldown/binding-android-arm-eabi@1.6.0'
+  - '@rolldown/binding-android-arm64@1.6.0'
+  - '@rolldown/binding-darwin-arm64@1.6.0'
+  - '@rolldown/binding-darwin-x64@1.6.0'
+  - '@rolldown/binding-freebsd-x64@1.6.0'
+  - '@rolldown/binding-linux-arm-gnueabihf@1.6.0'
+  - '@rolldown/binding-linux-arm64-gnu@1.6.0'
+  - '@rolldown/binding-linux-arm64-musl@1.6.0'
+  - '@rolldown/binding-linux-ppc64-gnu@1.6.0'
+  - '@rolldown/binding-linux-s390x-gnu@1.6.0'
+  - '@rolldown/binding-linux-x64-gnu@1.6.0'
+  - '@rolldown/binding-linux-x64-musl@1.6.0'
+  - '@rolldown/binding-openharmony-arm64@1.6.0'
+  - '@rolldown/binding-wasm32-wasi@1.6.0'
+  - '@rolldown/binding-win32-arm64-msvc@1.6.0'
+  - '@rolldown/binding-win32-x64-msvc@1.6.0'
+  - hono@4.13.28
+  - '@hono/node-server@2.2.0'
+  - ip-address@10.7.8
+  - minimatch@11.0.23
+  - '@isaacs/nonrecursive-glob-match@1.1.11'
 
 overrides:
-  # GHSA-r292-9mhp-454m fixed in 7.5.21+
-  tar: 7.5.22
+  # node-tar: 7.5.x is flagged by OSV; cmake-js uses tar.extract only (override semver)
+  tar: 8.2.1
   # GHSA-rgw5-rvv9-x895 fixed in 5.0.9+. 5.0.12 also covers
   # GHSA-6j4f-fj2g-mc7p, GHSA-qhr7-859c-m2p7, and GHSA-q2hr-2g5m-vwhr.
   brace-expansion: 5.0.12
@@ -46,7 +81,22 @@ overrides:
   browserslist: 4.28.9
   # GHSA-w5vr-8v7q-w6rv fixed in 2.11.0+
   baseline-browser-mapping: 2.11.0
-  # GHSA-7w5x-hrqm-74c2 fixed in 1.7.1+
-  smol-toml: 1.8.0
+  # GHSA-r4xh-jqrq-34v2 fixed in 1.9.1+
+  smol-toml: 1.9.1
+  undici: 7.30.5
+  ws: 8.23.4
+  cross-spawn: 8.0.0
+  body-parser: 2.4.0
+  re2js: 2.13.0
+  source-map-js: 1.3.0
+  zod: 4.6.7
+  '@modelcontextprotocol/sdk': 1.32.3
+  hono: 4.13.28
+  '@hono/node-server': 2.2.0
+  fast-uri: 4.2.4
+  minimatch: 11.0.23
+  qs: 6.17.2
+  semver: 7.8.6
+  ip-address: 10.7.8
   # GHSA-p498-v437-472g fixed in 0.16.8+
   '@humanfs/node': 0.16.8

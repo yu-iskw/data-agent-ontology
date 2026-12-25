@@ -4,6 +4,7 @@
   "workspaces": {
     ".": {
       "entry": ["stylelint.config.mjs"],
+      "ignore": [".trunk/**"],
       "project": [
         "**/*.{js,cjs,mjs,ts,cts,mts}",
         "!packages/**",
