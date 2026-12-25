@@ -22,8 +22,8 @@
   "dependencies": {
     "@data-agent-ontology/ontology-client": "workspace:*",
     "@data-agent-ontology/ontology-core": "workspace:*",
-    "@modelcontextprotocol/sdk": "1.30.0",
-    "zod": "^4.6.5"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "tsx": "^4.23.15"
