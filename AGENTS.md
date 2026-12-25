@@ -111,6 +111,7 @@ When you want durable fixes (not one-off chat advice):
 
 ## Common gotchas
 
+- **pnpm GHSA-288g-9q44-phgg:** Stay on patched **11.28.0+** (repo pins via `packageManager`). Do not put `${VAR}` env placeholders in `userAgent` / registry-related keys in `pnpm-workspace.yaml`; unpatched pnpm can leak expanded values in outbound registry `User-Agent` headers during `pnpm install`.
 - Always use **pnpm**, not npm or yarn
 - **Supply chain:** `minimumReleaseAge` is **7 days** (new registry versions are not installed until that age). `blockExoticSubdeps` is **on**. If install fails with ignored build scripts, run **`pnpm approve-builds`** or add the package under **`allowBuilds`** in `pnpm-workspace.yaml`.
 - Do not install Trunk-managed linters globally; versions live in `.trunk/trunk.yaml`
